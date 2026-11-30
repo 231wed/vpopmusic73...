@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VPop Music Night</title>
+    <style>
+        body {
+            background-color: #e8cd1a;
+            color: #FFFFFF;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 35px;
+            margin-left: 20px;
+            flex-wrap: wrap;
+        }
+
+        .header img {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border: 3px solid #eb8221;
+            box-shadow: 0 0 15px #eb9001;
+            border-radius: 16px;
+            flex-shrink: 0;
+        }
+
+        h1 {
+            font-size: 60px;
+            color: #f2870c;
+            text-shadow: 0 0 15px #000000;
+            animation: float 3s ease-in-out infinite;
+            margin: 0;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(10px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        h2 {
+            font-size: 30px;
+            color: #000000;
+            text-shadow: 0 0 10px #b11111;
+            margin: 18px 0;
+        }
+
+        .enjoy {
+            font-size: 40px;
+            color: #b11111;
+            text-shadow: 0 0 20px rgba(177, 17, 17, 0.35);
+            margin-top: 25px;
+            font-weight: bold;
+        }
+
+        .charity {
+            font-size: 21px;
+            color: #2b1800;
+            background-color: rgba(255, 224, 163, 0.85);
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        h3 {
+            font-size: 60px;
+            color: #000000;
+            text-shadow: 0 0 10px #b11111;
+            margin: 15px 0;
+        }
+
+        /* LIKE SECTION */
+
+        .like-section {
+            margin-top: 35px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .like-message {
+            font-size: 24px;
+            color: #000000;
+            font-weight: bold;
+            margin-bottom: 14px;
+        }
+
+        #likeButton {
+            background-color: #b11111;
+            color: #ffffff;
+            border: 3px solid #f2870c;
+            padding: 16px 48px;
+            border-radius: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.25s;
+            box-shadow: 0 0 15px rgba(177, 17, 17, 0.5);
+        }
+
+        #likeButton:hover:not(:disabled) {
+            background-color: #d91616;
+            box-shadow: 0 0 25px rgba(242, 135, 12, 0.8);
+            transform: scale(1.06);
+        }
+
+        #likeButton:disabled {
+            cursor: not-allowed;
+            opacity: 0.75;
+        }
+
+        #likeCount {
+            color: #000000;
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 14px;
+        }
+
+        #likeStatus {
+            color: #2b1800;
+            font-size: 15px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        /* BOTTOM RIGHT IMAGE */
+
+        .footer-image {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+            margin-bottom: 100px;
+            padding-right: 100px;
+        }
+
+        .footer-image img {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border: 3px solid #eb8221;
+            box-shadow: 0 0 15px #eb9001;
+            border-radius: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                flex-direction: column;
+                justify-content: center;
+                gap: 15px;
+                margin-left: 0;
+            }
+
+            .header img {
+                width: 200px;
+                height: 200px;
+            }
+
+            h1, h3 {
+                font-size: 36px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+
+            .enjoy {
+                font-size: 28px;
+            }
+
+            .footer-image {
+                justify-content: center;
+                padding-right: 0;
+            }
+
+            .footer-image img {
+                width: 160px;
+                height: 160px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img
+            src="https://i.scdn.co/image/ab67616d0000b273478993ce0c587b2e70242105"
+            alt="Một vòng Việt Nam"
+        >
+        <h1>Welcome to the Vpop Music Night</h1>
+    </div>
+
+    <h2>Time : at 14:00 December third 2026</h2>
+    <h2>Place : At class 7.3</h2>
+
+    <div class="enjoy">
+        <h2>We will have Vpop dance, Vpop performance and more!</h2>
+        <h3>ENJOY!</h3>
+    </div>
+
+    <div class="charity">
+        <h2>All money will go to charity to help poor children.</h2>
+    </div>
+
+    <!-- LIKE SECTION -->
+
+    <div class="like-section">
+        <div class="like-message">
+            If you like this website, please leave a like!
+        </div>
+
+        <button id="likeButton" disabled>
+            ♥ LIKE
+        </button>
+
+        <div id="likeCount">
+            Loading likes...
+        </div>
+
+        <div id="likeStatus">
+            Connecting to Firebase...
+        </div>
+    </div>
+
+    <!-- BOTTOM RIGHT IMAGE -->
+
+    <div class="footer-image">
+        <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQw4L9ma9bTEYupRZtgpx_btOkLcdyq5tnFZ0qWvUm-l0pPEIO8fO1MPPw&s=10"
+            alt="VPop Music Night illustration"
+        >
+    </div>
+
+    <!-- FIREBASE -->
+
+    <script type="module">
+        import { initializeApp }
+        from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+
+        import {
+            getAuth,
+            signInAnonymously,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+        import {
+            getDatabase,
+            ref,
+            set,
+            onValue
+        } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCmAdv5ftaG62KmWCXX7IDArJs4fZp0oIg",
+            authDomain: "vpop73blahblah.firebaseapp.com",
+            databaseURL: "https://vpop73blahblah-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "vpop73blahblah",
+            storageBucket: "vpop73blahblah.firebasestorage.app",
+            messagingSenderId: "816392281226",
+            appId: "1:816392281226:web:01eb600eb8aa2e53b0e173",
+            measurementId: "G-6C8L8FW4TG"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const database = getDatabase(app);
+
+        const likeButton = document.getElementById("likeButton");
+        const likeCount = document.getElementById("likeCount");
+        const likeStatus = document.getElementById("likeStatus");
+
+        let currentUser = null;
+        let alreadyLiked = false;
+        let stopLikesListener = null;
+
+        function updateButton() {
+            if (alreadyLiked) {
+                likeButton.textContent = "♥ LIKED";
+                likeButton.disabled = true;
+                likeStatus.textContent = "Thank you for your support!";
+            } else {
+                likeButton.textContent = "♥ LIKE";
+                likeButton.disabled = false;
+                likeStatus.textContent = "You can leave a like!";
+            }
+        }
+
+        onAuthStateChanged(auth, (user) => {
+            if (!user) {
+                currentUser = null;
+                likeButton.disabled = true;
+                return;
+            }
+
+            currentUser = user;
+
+            if (stopLikesListener) {
+                stopLikesListener();
+            }
+
+            const likesRef = ref(database, "likes_vpop/users");
+
+            stopLikesListener = onValue(likesRef, (snapshot) => {
+                const users = snapshot.val() || {};
+                const totalLikes = Object.values(users)
+                    .filter(value => value === true).length;
+
+                likeCount.textContent = totalLikes + " LIKES";
+                alreadyLiked = users[currentUser.uid] === true;
+                updateButton();
+            }, (error) => {
+                console.error("Database error:", error);
+                likeStatus.textContent = "Unable to load likes.";
+            });
+        }, (error) => {
+            console.error("Authentication error:", error);
+            likeStatus.textContent = "Authentication failed. Please try again later.";
+        });
+
+        signInAnonymously(auth).catch((error) => {
+            console.error("Sign-in error:", error);
+            likeStatus.textContent = "Authentication failed. Please try again later.";
+        });
+
+        likeButton.addEventListener("click", async () => {
+            if (!currentUser || alreadyLiked) {
+                return;
+            }
+
+            likeButton.disabled = true;
+            likeStatus.textContent = "Sending your like...";
+
+            const userLikeRef = ref(
+                database,
+                "likes_vpop/users/" + currentUser.uid
+            );
+
+            try {
+                await set(userLikeRef, true);
+                alreadyLiked = true;
+                updateButton();
+            } catch (error) {
+                console.error("Like error:", error);
+                likeButton.disabled = false;
+                likeStatus.textContent = "Unable to send like. Please try again.";
+            }
+        });
+    </script>
+</body>
+</html>
